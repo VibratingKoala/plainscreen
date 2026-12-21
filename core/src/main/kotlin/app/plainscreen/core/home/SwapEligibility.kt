@@ -54,12 +54,15 @@ object SwapEligibility {
         val homePkg = homeResolvedComponent.substringBefore('/')
         if (homePkg !in ALLOWLIST) return SwapDecision.TileOnly(TileOnlyReason.HOME_NOT_ALLOWLISTED)
         if (!switchable(homePkg, flags)) return SwapDecision.TileOnly(TileOnlyReason.HOME_NOT_SWITCHABLE)
+        if (homePkg !in homeAnswerers) return SwapDecision.TileOnly(TileOnlyReason.HOME_UNKNOWN)
 
         val others = (homeAnswerers - ourPackages - REFUSE_EXACT)
             .filter { p -> REFUSE_CONTAINS.none { p.contains(it) } }
         if (others.any { it !in ALLOWLIST }) {
             return SwapDecision.TileOnly(TileOnlyReason.OTHER_ANSWERER_NOT_ALLOWLISTED)
         }
-        return SwapDecision.Allowed(others.filter { switchable(it, flags) }.toSet())
+        val toDisable = others.filter { switchable(it, flags) }.toSet()
+        if (toDisable.isEmpty() || homePkg !in toDisable) return SwapDecision.TileOnly(TileOnlyReason.HOME_UNKNOWN)
+        return SwapDecision.Allowed(toDisable)
     }
 }

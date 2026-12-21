@@ -3,6 +3,7 @@ package app.plainscreen.core.home
 import app.plainscreen.core.device.DeviceType
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 class SwapEligibilityTest {
     private val tv = "com.google.android.tvlauncher"
@@ -67,5 +68,20 @@ class SwapEligibilityTest {
     @Test fun exactLaunchersToDisable() = assertEquals(
         SwapDecision.Allowed(setOf(tv, lean)),
         decide(answerers = setOf(tv, lean, ours)),
+    )
+
+    @Test fun homeNotAmongAnswerersTileOnly() = assertEquals(
+        SwapDecision.TileOnly(TileOnlyReason.HOME_UNKNOWN),
+        decide(answerers = setOf(lean, ours)),
+    )
+
+    @Test fun allowedAlwaysContainsHomeLauncher() {
+        val d = decide(answerers = setOf(tv, lean, ours)) as SwapDecision.Allowed
+        assertTrue(tv in d.launchersToDisable)
+    }
+
+    @Test fun missingFlagsOtherAllowlistedExcluded() = assertEquals(
+        SwapDecision.Allowed(setOf(tv)),
+        decide(answerers = setOf(tv, lean), flags = mapOf(tv to sys)),
     )
 }

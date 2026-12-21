@@ -1,0 +1,117 @@
+package app.plainscreen.core.restart
+
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+
+class RestartEvaluatorTest {
+    private val home = "com.example.launcher/.Home"
+    private val before = Obs("boot-1", true, home, true, "com.example.launcher")
+    private val after = Obs("boot-2", true, home, true, "com.example.launcher")
+    private val stable = after
+    private val accepted = setOf("com.example.launcher")
+
+    private fun eval(
+        a: Obs = after,
+        s: Obs = stable,
+        expectedHome: String? = null,
+        acc: Set<String> = accepted,
+    ) = RestartEvaluator.evaluate(before, a, s, expectedHome, acc)
+
+    @Test
+    fun allGoodPasses() {
+        val v = eval()
+        assertTrue(v.pass)
+        assertEquals(emptyList(), v.failures)
+    }
+
+    @Test
+    fun unchangedBootIdFails() {
+        val v = eval(a = after.copy(bootId = "boot-1"), s = stable.copy(bootId = "boot-1"))
+        assertEquals(listOf(RestartFailure.NO_REBOOT), v.failures)
+        assertEquals(false, v.pass)
+    }
+
+    @Test
+    fun nullBootIdFails() {
+        val v = eval(a = after.copy(bootId = null), s = stable.copy(bootId = null))
+        assertEquals(listOf(RestartFailure.NO_REBOOT), v.failures)
+    }
+
+    @Test
+    fun notBootedFails() {
+        val v = eval(a = after.copy(bootCompleted = false))
+        assertEquals(listOf(RestartFailure.NOT_BOOTED), v.failures)
+    }
+
+    @Test
+    fun crashInStabilityWindowFails() {
+        val v = eval(s = stable.copy(bootId = "boot-3"))
+        assertEquals(listOf(RestartFailure.UNSTABLE), v.failures)
+    }
+
+    @Test
+    fun changedHomeFails() {
+        val v = eval(s = stable.copy(homeResolved = "other/.Home"))
+        assertEquals(listOf(RestartFailure.HOME_CHANGED), v.failures)
+    }
+
+    @Test
+    fun expectedHomeOverridesBeforeHome() {
+        val ours = "app.plainscreen/.Launcher"
+        val s = stable.copy(homeResolved = ours, foregroundAfterHome = "app.plainscreen")
+        assertTrue(eval(s = s, expectedHome = ours, acc = setOf("app.plainscreen")).pass)
+        assertEquals(listOf(RestartFailure.HOME_CHANGED), eval(s = s, acc = setOf("app.plainscreen")).failures)
+    }
+
+    @Test
+    fun disabledHomeFails() {
+        val v = eval(s = stable.copy(homeEnabled = false))
+        assertEquals(listOf(RestartFailure.HOME_DISABLED), v.failures)
+    }
+
+    @Test
+    fun philipsForwardingPassesByPackage() {
+        val resolver = "org.droidtv.homeintentresolver/.Resolver"
+        val b = before.copy(homeResolved = resolver, foregroundAfterHome = "org.droidtv.nettvlauncher")
+        val s = stable.copy(homeResolved = resolver, foregroundAfterHome = "org.droidtv.nettvlauncher")
+        val v = RestartEvaluator.evaluate(b, after.copy(homeResolved = resolver), s, null, setOf("org.droidtv.nettvlauncher"))
+        assertTrue(v.pass)
+    }
+
+    @Test
+    fun brokenForegroundFails() {
+        val v = eval(s = stable.copy(foregroundAfterHome = "com.android.settings"))
+        assertEquals(listOf(RestartFailure.HOME_BROKEN), v.failures)
+    }
+
+    @Test
+    fun takeoverEitherPackagePasses() {
+        val acc = setOf("com.example.launcher", "app.plainscreen")
+        assertTrue(eval(acc = acc).pass)
+        assertTrue(eval(s = stable.copy(foregroundAfterHome = "app.plainscreen"), acc = acc).pass)
+    }
+
+    @Test
+    fun reportsEveryFailure() {
+        val v = eval(
+            a = after.copy(bootCompleted = false),
+            s = stable.copy(bootId = "boot-3", homeResolved = "x", homeEnabled = false, foregroundAfterHome = null),
+        )
+        assertEquals(
+            listOf(
+                RestartFailure.NOT_BOOTED, RestartFailure.UNSTABLE, RestartFailure.HOME_CHANGED,
+                RestartFailure.HOME_DISABLED, RestartFailure.HOME_BROKEN,
+            ),
+            v.failures,
+        )
+    }
+
+    @Test
+    fun wouldntStayOffIsReportedNotFailed() {
+        val r = RestartEvaluator.holds(setOf("a", "b", "c"), setOf("a"))
+        assertEquals(setOf("a"), r.holding)
+        assertEquals(setOf("b", "c"), r.wouldntStayOff)
+        assertTrue(eval().pass)
+    }
+}

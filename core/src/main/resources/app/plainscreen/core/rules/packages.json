@@ -461,7 +461,7 @@
    "list": "NEVER",
    "name": "tptvservice",
    "reason": "Your TV needs this to start or keep working.",
-   "source": "tv-detox candidates.sh"
+   "source": "https://tvslim.app/packages/"
   },
   {
    "pkg": "org.droidtv.lkb",
@@ -503,7 +503,7 @@
    "list": "NEVER",
    "name": "aurora",
    "reason": "Your TV needs this to start or keep working.",
-   "source": "tv-detox candidates.sh"
+   "source": "https://tvdebloat.com/data/sources/philips-50pus8517.txt"
   },
   {
    "pkg": "com.mediatek.wwtv.tvcenter",

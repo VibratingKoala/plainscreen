@@ -36,6 +36,16 @@ class RuleBookTest {
         assertEquals("tv-detox candidates.sh", book.entry("com.android.settings", RuleList.NEVER)?.source)
     }
 
+    @Test fun sourceCountsMatchCandidateBlocks() {
+        val slim = "https://tvslim.app/packages/"
+        val debloat = "https://tvdebloat.com/data/sources/philips-50pus8517.txt"
+        assertEquals(8, book.entries.count { it.source == slim })
+        assertEquals(6, book.entries.count { it.source == debloat })
+        assertTrue(book.entries.filter { it.source != slim && it.source != debloat }.all { it.source == "tv-detox candidates.sh" })
+        assertEquals(slim, book.entry("org.droidtv.tv.tptvservice", RuleList.NEVER)?.source)
+        assertEquals(debloat, book.entry("org.droidtv.aurora", RuleList.NEVER)?.source)
+    }
+
     @Test fun everyReasonPlainLanguage() {
         for (e in book.entries) {
             val r = e.reason.lowercase()

@@ -1,0 +1,824 @@
+{
+ "version": 1,
+ "entries": [
+  {
+   "pkg": "com.google.android.gms",
+   "list": "NEVER",
+   "name": "Google Play services",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.google.android.gsf",
+   "list": "NEVER",
+   "name": "Google services framework",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.vending",
+   "list": "NEVER",
+   "name": "Google Play Store",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.tv.settings",
+   "list": "NEVER",
+   "name": "TV Settings",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.settings",
+   "list": "NEVER",
+   "name": "Settings",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.systemui",
+   "list": "NEVER",
+   "name": "System UI",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.providers.settings",
+   "list": "NEVER",
+   "name": "settings",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.settings.intelligence",
+   "list": "NEVER",
+   "name": "intelligence",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.shell",
+   "list": "NEVER",
+   "name": "shell",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.packageinstaller",
+   "list": "NEVER",
+   "name": "packageinstaller",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.google.android.packageinstaller",
+   "list": "NEVER",
+   "name": "packageinstaller",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.google.android.permissioncontroller",
+   "list": "NEVER",
+   "name": "permissioncontroller",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.bluetooth",
+   "list": "NEVER",
+   "name": "Bluetooth",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.externalstorage",
+   "list": "NEVER",
+   "name": "externalstorage",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.providers.media",
+   "list": "NEVER",
+   "name": "media",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.providers.media.module",
+   "list": "NEVER",
+   "name": "module",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.providers.downloads",
+   "list": "NEVER",
+   "name": "downloads",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.keychain",
+   "list": "NEVER",
+   "name": "keychain",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.inputdevices",
+   "list": "NEVER",
+   "name": "inputdevices",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.location.fused",
+   "list": "NEVER",
+   "name": "fused",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.se",
+   "list": "NEVER",
+   "name": "se",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.providers.tv",
+   "list": "NEVER",
+   "name": "tv",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.providers.contacts",
+   "list": "NEVER",
+   "name": "contacts",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.providers.calendar",
+   "list": "NEVER",
+   "name": "calendar",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.networkstack.inprocess",
+   "list": "NEVER",
+   "name": "inprocess",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.networkstack.permissionconfig",
+   "list": "NEVER",
+   "name": "permissionconfig",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.certinstaller",
+   "list": "NEVER",
+   "name": "certinstaller",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.companiondevicemanager",
+   "list": "NEVER",
+   "name": "companiondevicemanager",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.dynsystem",
+   "list": "NEVER",
+   "name": "dynsystem",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.statementservice",
+   "list": "NEVER",
+   "name": "statementservice",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.vpndialogs",
+   "list": "NEVER",
+   "name": "vpndialogs",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.wallpaperbackup",
+   "list": "NEVER",
+   "name": "wallpaperbackup",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.backupconfirm",
+   "list": "NEVER",
+   "name": "backupconfirm",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.sharedstoragebackup",
+   "list": "NEVER",
+   "name": "sharedstoragebackup",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.localtransport",
+   "list": "NEVER",
+   "name": "localtransport",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.proxyhandler",
+   "list": "NEVER",
+   "name": "proxyhandler",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.pacprocessor",
+   "list": "NEVER",
+   "name": "pacprocessor",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.captiveportallogin",
+   "list": "NEVER",
+   "name": "captiveportallogin",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.dolby.android.audio.service",
+   "list": "NEVER",
+   "name": "Dolby audio",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.google.android.inputmethod.latin",
+   "list": "NEVER",
+   "name": "Gboard keyboard",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.inputmethod.latin",
+   "list": "NEVER",
+   "name": "Android keyboard",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.google.android.leanback.ime",
+   "list": "NEVER",
+   "name": "ime",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.tcl.inputmethod.international",
+   "list": "NEVER",
+   "name": "TV keyboard",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.providers.userdictionary",
+   "list": "NEVER",
+   "name": "Keyboard dictionary",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.google.android.tungsten.setupwraith",
+   "list": "NEVER",
+   "name": "Google TV setup",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.google.android.onetimeinitializer",
+   "list": "NEVER",
+   "name": "One-time setup helper",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.google.android.partnersetup",
+   "list": "NEVER",
+   "name": "Partner app setup",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.provision",
+   "list": "NEVER",
+   "name": "provision",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.tv.provision",
+   "list": "NEVER",
+   "name": "provision",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.managedprovisioning",
+   "list": "NEVER",
+   "name": "managedprovisioning",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.tcl.suspension",
+   "list": "NEVER",
+   "name": "TCL input picker",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.tcl.tvinput",
+   "list": "NEVER",
+   "name": "TV input framework",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.tcl.tv",
+   "list": "NEVER",
+   "name": "Live TV and the HDMI screen",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.tcl.providers.config",
+   "list": "NEVER",
+   "name": "TCL settings store",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.tcl.useragreement",
+   "list": "NEVER",
+   "name": "TCL user agreement",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.tcl.settings",
+   "list": "NEVER",
+   "name": "TCL settings",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.tcl.tcl_bt_rcu_service",
+   "list": "NEVER",
+   "name": "Bluetooth remote",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.google.android.apps.tv.launcherx",
+   "list": "NEVER",
+   "name": "Google TV home screen",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "org.droidtv.homeintentresolver",
+   "list": "NEVER",
+   "name": "Philips Home key router",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "https://tvslim.app/packages/"
+  },
+  {
+   "pkg": "org.droidtv.GlobalKey",
+   "list": "NEVER",
+   "name": "Philips remote buttons",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "https://tvslim.app/packages/"
+  },
+  {
+   "pkg": "org.droidtv.playtv",
+   "list": "NEVER",
+   "name": "playtv",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "https://tvslim.app/packages/"
+  },
+  {
+   "pkg": "org.droidtv.hdmiservice",
+   "list": "NEVER",
+   "name": "hdmiservice",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "https://tvslim.app/packages/"
+  },
+  {
+   "pkg": "org.droidtv.channels",
+   "list": "NEVER",
+   "name": "channels",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "https://tvslim.app/packages/"
+  },
+  {
+   "pkg": "org.droidtv.tvsystemui",
+   "list": "NEVER",
+   "name": "tvsystemui",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "https://tvslim.app/packages/"
+  },
+  {
+   "pkg": "org.droidtv.tvpowermanagerservice",
+   "list": "NEVER",
+   "name": "tvpowermanagerservice",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "https://tvslim.app/packages/"
+  },
+  {
+   "pkg": "org.droidtv.tv.tptvservice",
+   "list": "NEVER",
+   "name": "tptvservice",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "org.droidtv.lkb",
+   "list": "NEVER",
+   "name": "lkb",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "https://tvdebloat.com/data/sources/philips-50pus8517.txt"
+  },
+  {
+   "pkg": "org.droidtv.xtv",
+   "list": "NEVER",
+   "name": "xtv",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "https://tvdebloat.com/data/sources/philips-50pus8517.txt"
+  },
+  {
+   "pkg": "org.droidtv.settings",
+   "list": "NEVER",
+   "name": "settings",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "https://tvdebloat.com/data/sources/philips-50pus8517.txt"
+  },
+  {
+   "pkg": "org.droidtv.menudataapp",
+   "list": "NEVER",
+   "name": "menudataapp",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "https://tvdebloat.com/data/sources/philips-50pus8517.txt"
+  },
+  {
+   "pkg": "org.droidtv.eum",
+   "list": "NEVER",
+   "name": "eum",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "https://tvdebloat.com/data/sources/philips-50pus8517.txt"
+  },
+  {
+   "pkg": "org.droidtv.aurora",
+   "list": "NEVER",
+   "name": "aurora",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.mediatek.wwtv.tvcenter",
+   "list": "NEVER",
+   "name": "Live TV and the HDMI screen",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.mediatek.tvinput",
+   "list": "NEVER",
+   "name": "TV input framework",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.mediatek.tv.service",
+   "list": "NEVER",
+   "name": "TV service and remote keys",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.mediatek.wwtv.setupwizard",
+   "list": "NEVER",
+   "name": "TV setup",
+   "reason": "Your TV needs this to start or keep working.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.google.android.apps.mediashell",
+   "list": "KEEP",
+   "name": "Google Cast, casting from your phone",
+   "reason": "Keeps a feature working: Google Cast, casting from your phone. Switch off only if you don't use it.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.google.android.katniss",
+   "list": "KEEP",
+   "name": "Google TV search and voice",
+   "reason": "Keeps a feature working: Google TV search and voice. Switch off only if you don't use it.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.google.android.tv.assistant",
+   "list": "KEEP",
+   "name": "Google Assistant",
+   "reason": "Keeps a feature working: Google Assistant. Switch off only if you don't use it.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.google.android.marvin.talkback",
+   "list": "KEEP",
+   "name": "TalkBack screen reader",
+   "reason": "Keeps a feature working: TalkBack screen reader. Switch off only if you don't use it.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.google.android.tv.remote.service",
+   "list": "KEEP",
+   "name": "Phone remote control",
+   "reason": "Keeps a feature working: Phone remote control. Switch off only if you don't use it.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.google.android.tts",
+   "list": "KEEP",
+   "name": "Text to speech",
+   "reason": "Keeps a feature working: Text to speech. Switch off only if you don't use it.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.google.android.syncadapters.contacts",
+   "list": "KEEP",
+   "name": "Contacts sync",
+   "reason": "Keeps a feature working: Contacts sync. Switch off only if you don't use it.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.google.android.syncadapters.calendar",
+   "list": "KEEP",
+   "name": "Calendar sync",
+   "reason": "Keeps a feature working: Calendar sync. Switch off only if you don't use it.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.ansub.tvhome",
+   "list": "KEEP",
+   "name": "TV Detox home screen",
+   "reason": "Keeps a feature working: TV Detox home screen. Switch off only if you don't use it.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.google.android.webview",
+   "list": "KEEP",
+   "name": "Web pages inside apps",
+   "reason": "Keeps a feature working: Web pages inside apps. Switch off only if you don't use it.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.tcl.android.webview",
+   "list": "KEEP",
+   "name": "Web pages inside apps",
+   "reason": "Keeps a feature working: Web pages inside apps. Switch off only if you don't use it.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.tcl.micmanager",
+   "list": "KEEP",
+   "name": "TCL microphone manager",
+   "reason": "Keeps a feature working: TCL microphone manager. Switch off only if you don't use it.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.dreams.basic",
+   "list": "KEEP",
+   "name": "Basic screensaver",
+   "reason": "Keeps a feature working: Basic screensaver. Switch off only if you don't use it.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.google.android.apps.tv.dreamx",
+   "list": "KEEP",
+   "name": "Google TV screensaver",
+   "reason": "Keeps a feature working: Google TV screensaver. Switch off only if you don't use it.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.google.android.tvrecommendations",
+   "list": "SAFE",
+   "name": "Google TV sponsored row",
+   "reason": "Commonly preinstalled and not needed: Google TV sponsored row.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.google.android.backdrop",
+   "list": "SAFE",
+   "name": "Google TV backdrop ads",
+   "reason": "Commonly preinstalled and not needed: Google TV backdrop ads.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.google.android.videos",
+   "list": "SAFE",
+   "name": "Google TV, Play Movies",
+   "reason": "Commonly preinstalled and not needed: Google TV, Play Movies.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.google.android.youtube.tvmusic",
+   "list": "SAFE",
+   "name": "YouTube Music",
+   "reason": "Commonly preinstalled and not needed: YouTube Music.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.google.android.play.games",
+   "list": "SAFE",
+   "name": "Play Games",
+   "reason": "Commonly preinstalled and not needed: Play Games.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.google.android.feedback",
+   "list": "SAFE",
+   "name": "Google feedback",
+   "reason": "Commonly preinstalled and not needed: Google feedback.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.printspooler",
+   "list": "SAFE",
+   "name": "Printing",
+   "reason": "Commonly preinstalled and not needed: Printing.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.htmlviewer",
+   "list": "SAFE",
+   "name": "HTML file viewer",
+   "reason": "Commonly preinstalled and not needed: HTML file viewer.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.android.soundpicker",
+   "list": "SAFE",
+   "name": "Sound picker",
+   "reason": "Commonly preinstalled and not needed: Sound picker.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.tcl.waterfall.overseas",
+   "list": "SAFE",
+   "name": "TCL content and ads feed",
+   "reason": "Commonly preinstalled and not needed: TCL content and ads feed.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.tcl.esticker",
+   "list": "SAFE",
+   "name": "TCL e-sticker",
+   "reason": "Commonly preinstalled and not needed: TCL e-sticker.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.tcl.partnercustomizer",
+   "list": "SAFE",
+   "name": "TCL launcher customizer",
+   "reason": "Commonly preinstalled and not needed: TCL launcher customizer.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.tcl.messagebox",
+   "list": "SAFE",
+   "name": "TCL message box",
+   "reason": "Commonly preinstalled and not needed: TCL message box.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.tcl.smartalexa",
+   "list": "SAFE",
+   "name": "TCL Alexa",
+   "reason": "Commonly preinstalled and not needed: TCL Alexa.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.tcl.copydatatotv",
+   "list": "SAFE",
+   "name": "TCL phone migration",
+   "reason": "Commonly preinstalled and not needed: TCL phone migration.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.tcl.audioplayer",
+   "list": "SAFE",
+   "name": "TCL audio player",
+   "reason": "Commonly preinstalled and not needed: TCL audio player.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.tcl.imageplayer",
+   "list": "SAFE",
+   "name": "TCL picture player",
+   "reason": "Commonly preinstalled and not needed: TCL picture player.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.tcl.keyhelp",
+   "list": "SAFE",
+   "name": "TCL key help",
+   "reason": "Commonly preinstalled and not needed: TCL key help.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.tcl.usercenter",
+   "list": "SAFE",
+   "name": "TCL user centre",
+   "reason": "Commonly preinstalled and not needed: TCL user centre.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.tcl.dashboard",
+   "list": "SAFE",
+   "name": "TCL dashboard",
+   "reason": "Commonly preinstalled and not needed: TCL dashboard.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.tcl.ttvs",
+   "list": "SAFE",
+   "name": "TCL analytics and Alexa hooks",
+   "reason": "Commonly preinstalled and not needed: TCL analytics and Alexa hooks.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.tcl.micmanager",
+   "list": "SAFE",
+   "name": "TCL microphone manager",
+   "reason": "Commonly preinstalled and not needed: TCL microphone manager.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.tcl.factory.view",
+   "list": "SAFE",
+   "name": "TCL factory info",
+   "reason": "Commonly preinstalled and not needed: TCL factory info.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.tcl.logkit",
+   "list": "SAFE",
+   "name": "TCL logs",
+   "reason": "Commonly preinstalled and not needed: TCL logs.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "fusion.android.tv.demo",
+   "list": "SAFE",
+   "name": "Store demo",
+   "reason": "Commonly preinstalled and not needed: Store demo.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "com.mediatek.MtkDemo",
+   "list": "SAFE",
+   "name": "Store demo",
+   "reason": "Commonly preinstalled and not needed: Store demo.",
+   "source": "tv-detox candidates.sh"
+  },
+  {
+   "pkg": "android.autoinstalls.config.google.gtvpai",
+   "list": "SAFE",
+   "name": "Partner app auto-installer",
+   "reason": "Commonly preinstalled and not needed: Partner app auto-installer.",
+   "source": "tv-detox candidates.sh"
+  }
+ ]
+}

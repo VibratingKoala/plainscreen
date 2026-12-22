@@ -3,6 +3,7 @@ package app.plainscreen.core.log
 import app.plainscreen.core.device.DeviceType
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertIs
 
 class TvFileCodecTest {
@@ -112,5 +113,59 @@ class TvFileCodecTest {
     fun takeoverMarkSurvivesRoundTrip() {
         val f = file(PackageOff(0, "com.a.b"), takeover = true)
         assertEquals(Decoded.Ok(f), TvFileCodec.decode(TvFileCodec.encode(f)))
+    }
+
+    @Test
+    fun encodeRejectsWhatDecodeWouldReject() {
+        val bad = listOf(
+            file(AccessibilityPrior(0, "a.b/.X:", "1")),
+            file(AccessibilityPrior(0, " a.b/.X", "1")),
+            file(AccessibilityPrior(0, "", "1")),
+            file(AccessibilityPrior(0, "a.b/.X", "2")),
+            file(PackageOff(0, "com.a; rm -rf /")),
+            file(PackageOff(-1, "com.a.b")),
+            file(LauncherOff(0, "x")),
+            file(LauncherInstalled(0, "com.a.b", 0)),
+            file(AccessibilityAdded(0, "com.a.b/.X\$Y")),
+            file(HomeSet(0, "nope", null)),
+            file(HomeSet(0, null, "x;y")),
+            TvFile(1, "bad'id", DeviceType.GOOGLE_TV, gen, false, emptyList()),
+            TvFile(1, id.uppercase(), DeviceType.GOOGLE_TV, gen, false, emptyList()),
+            TvFile(2, id, DeviceType.GOOGLE_TV, gen, false, emptyList()),
+            TvFile(0, id, DeviceType.GOOGLE_TV, gen, false, emptyList()),
+        )
+        for (f in bad) {
+            assertFailsWith<IllegalArgumentException>("encode accepted $f") { TvFileCodec.encode(f) }
+        }
+    }
+
+    @Test
+    fun everythingEncodedDecodes() {
+        val every = file(
+            AccessibilityPrior(0, "a.b/a.C:d.e/.F", "1"),
+            AccessibilityPrior(0, null, null),
+            AccessibilityPrior(0, "a.b/.X", "0"),
+            PackageOff(0, "com.tcl.dashboard"),
+            LauncherOff(10, "com.x.launcher"),
+            HomeSet(0, "com.a.b/.Main", "com.a.b"),
+            HomeSet(0, null, null),
+            AccessibilityAdded(0, "com.p.q/com.p.q.Svc"),
+            LauncherInstalled(0, "app.plainscreen.launcher", 5L),
+        )
+        assertEquals(Decoded.Ok(every), TvFileCodec.decode(TvFileCodec.encode(every)))
+        val pkgs = listOf("a.b", "com.Example_1.x9", "org.droidtv.nettvlauncher", "a" + ".b".repeat(100))
+        val comps = listOf("a.b/.X", "com.p.q/com.p.q.Svc", "x.y/z.W_1")
+        for (type in DeviceType.entries) for (user in listOf(0, 10, 999)) for ((i, p) in pkgs.withIndex()) {
+            val c = comps[i % comps.size]
+            val f = TvFile(
+                1, id, type, gen, i % 2 == 0,
+                listOf(
+                    AccessibilityPrior(user, comps.take(i % comps.size + 1).joinToString(":"), listOf(null, "0", "1")[i % 3]),
+                    PackageOff(user, p), LauncherOff(user, p), HomeSet(user, c, p), AccessibilityAdded(user, c),
+                    LauncherInstalled(user, p, (i + 1).toLong()),
+                ),
+            )
+            assertEquals(Decoded.Ok(f), TvFileCodec.decode(TvFileCodec.encode(f)))
+        }
     }
 }

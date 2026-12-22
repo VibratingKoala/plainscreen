@@ -11,6 +11,13 @@ object A11yList {
 
     fun allValid(current: String?): Boolean = items(current).all { Names.isComponent(it) }
 
+    /**
+     * The canonical form of a live list: entries trimmed, empty entries dropped, joined with ":"; null when
+     * nothing remains (unset, literal "null", or blank). An `accessibility-prior` record must store
+     * `normalised(...)` of the read value, never the raw read, so the log codec accepts it.
+     */
+    fun normalised(current: String?): String? = items(current).takeIf { it.isNotEmpty() }?.joinToString(":")
+
     /** Appends [comp] unless already present (short or full form); existing order is kept. */
     fun withComponent(current: String?, comp: String): SettingValue {
         val list = checked(current)

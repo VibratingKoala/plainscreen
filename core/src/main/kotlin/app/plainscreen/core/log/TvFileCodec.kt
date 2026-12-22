@@ -26,7 +26,15 @@ object TvFileCodec {
 
     private val UUID_RE = Regex("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
 
-    fun encode(f: TvFile): String = json.encodeToString(TvFile.serializer(), f)
+    /**
+     * Encodes [f] for writing to the TV. Runs the same validation as [decode] first, so nothing is ever written
+     * that a later read would reject. Throws IllegalArgumentException on an invalid file.
+     */
+    fun encode(f: TvFile): String {
+        require(f.formatVersion == FORMAT) { "unsupported formatVersion" }
+        validate(f)?.let { throw IllegalArgumentException(it) }
+        return json.encodeToString(TvFile.serializer(), f)
+    }
 
     fun decode(s: String): Decoded {
         val obj = try {

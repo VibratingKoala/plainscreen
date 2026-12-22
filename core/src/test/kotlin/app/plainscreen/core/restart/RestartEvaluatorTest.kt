@@ -126,9 +126,20 @@ class RestartEvaluatorTest {
 
     @Test
     fun wouldntStayOffIsReportedNotFailed() {
-        val r = RestartEvaluator.holds(setOf("a", "b", "c"), setOf("a"))
+        val r = RestartEvaluator.holds(setOf("a", "b", "c"), setOf("a"), setOf("b", "c", "z"))
         assertEquals(setOf("a"), r.holding)
         assertEquals(setOf("b", "c"), r.wouldntStayOff)
+        assertEquals(emptySet(), r.unknown)
         assertTrue(eval().pass)
+    }
+
+    @Test
+    fun unreadableDisabledListIsUnknownNotBackOn() {
+        // Both reads failed/empty: nothing is known, so nothing may be reported as back on.
+        val none = RestartEvaluator.holds(setOf("a", "b"), emptySet(), emptySet())
+        assertEquals(HoldResult(emptySet(), emptySet(), setOf("a", "b")), none)
+        // Only some apps are seen enabled; the one seen in neither list stays unknown (record kept).
+        val some = RestartEvaluator.holds(setOf("a", "b", "c"), setOf("a"), setOf("b"))
+        assertEquals(HoldResult(setOf("a"), setOf("b"), setOf("c")), some)
     }
 }

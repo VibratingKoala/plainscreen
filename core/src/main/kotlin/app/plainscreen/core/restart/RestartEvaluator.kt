@@ -13,7 +13,11 @@ enum class RestartFailure { NO_REBOOT, NOT_BOOTED, UNSTABLE, HOME_CHANGED, HOME_
 
 data class RestartVerdict(val pass: Boolean, val failures: List<RestartFailure>)
 
-data class HoldResult(val holding: Set<String>, val wouldntStayOff: Set<String>)
+/**
+ * Check 6 outcome. [holding]: still off. [wouldntStayOff]: positively seen enabled again. [unknown]: seen in
+ * neither list (a failed or empty read); their records are kept and they are never reported as back on.
+ */
+data class HoldResult(val holding: Set<String>, val wouldntStayOff: Set<String>, val unknown: Set<String>)
 
 /** Decides whether a TV genuinely rebooted and came back healthy. */
 object RestartEvaluator {
@@ -39,7 +43,17 @@ object RestartEvaluator {
         return RestartVerdict(failures.isEmpty(), failures)
     }
 
-    /** Check 6: reported only; an app that turned itself back on is never a restart failure. */
-    fun holds(loggedOff: Set<String>, nowDisabled: Set<String>): HoldResult =
-        HoldResult(loggedOff intersect nowDisabled, loggedOff - nowDisabled)
+    /**
+     * Check 6: reported only; an app that turned itself back on is never a restart failure.
+     *
+     * [nowDisabled] is the disabled list; [nowEnabled] is the full package list (read with requireMarker=true)
+     * minus the disabled list. An app counts as "wouldn't stay off" only when positively seen enabled; one seen
+     * in neither set is [HoldResult.unknown]. Fail closed: if either read is Partial or not trustworthy, the
+     * caller must pass empty sets for both, so every logged app lands in unknown.
+     */
+    fun holds(loggedOff: Set<String>, nowDisabled: Set<String>, nowEnabled: Set<String>): HoldResult {
+        val holding = loggedOff intersect nowDisabled
+        val backOn = (loggedOff - nowDisabled) intersect nowEnabled
+        return HoldResult(holding, backOn, loggedOff - holding - backOn)
+    }
 }

@@ -8,6 +8,9 @@ object Names {
     private val PACKAGE = Regex(PKG)
     private val COMPONENT = Regex("$PKG/[A-Za-z0-9_.]+")
 
+    /** Lowercase UUID (tvId, generation). Use with [Regex.matches] (whole string). Shared by the log codec and Rescue. */
+    internal val UUID = Regex("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+
     fun isPackage(s: String): Boolean = s.length <= MAX_LEN && PACKAGE.matches(s)
 
     fun isComponent(s: String): Boolean = s.length <= MAX_LEN && COMPONENT.matches(s)

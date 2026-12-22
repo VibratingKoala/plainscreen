@@ -30,7 +30,6 @@ sealed interface UndoStep {
 
 object UndoPlanner {
     private const val LAUNCHERX = "com.google.android.apps.tv.launcherx"
-    private val UUID = Regex("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
     private val SERIAL = Regex("[A-Za-z0-9]{1,64}")
 
     /** Order matters: launchers are re-enabled before our launcher is uninstalled. */
@@ -72,8 +71,8 @@ object UndoPlanner {
      * that is not validated. Steps are joined with "; " so one failed enable does not stop the rest.
      */
     fun rescueBatch(records: List<Record>, tvId: String, generation: String, serial: String?): Cmd {
-        require(UUID.matches(tvId)) { "invalid tvId" }
-        require(UUID.matches(generation)) { "invalid generation" }
+        require(Names.UUID.matches(tvId)) { "invalid tvId" }
+        require(Names.UUID.matches(generation)) { "invalid generation" }
         require(serial == null || SERIAL.matches(serial)) { "invalid serial" }
         val other = if (serial == null) "exit 3" else "[ \"\$(getprop ro.serialno)\" = '$serial' ] || exit 3"
         val guard = "f=/data/local/tmp/plainscreen.json; if [ -f \$f ]; then " +

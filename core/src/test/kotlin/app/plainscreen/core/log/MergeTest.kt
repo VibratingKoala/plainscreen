@@ -13,8 +13,10 @@ class MergeTest {
     private val b = PackageOff(0, "com.b.app")
     private val c = LauncherOff(0, "com.c.app")
 
-    private fun file(gen: String, vararg r: Record) =
-        TvFile(1, id, DeviceType.GOOGLE_TV, gen, false, r.toList())
+    private val otherId = "223e4567-e89b-12d3-a456-426614174999"
+
+    private fun file(gen: String, vararg r: Record, tvId: String = id) =
+        TvFile(1, tvId, DeviceType.GOOGLE_TV, gen, false, r.toList())
 
     @Test
     fun sameGenerationUnion() {
@@ -65,5 +67,13 @@ class MergeTest {
     fun bothMissingEmpty() {
         assertEquals(MergeResult(emptyList(), false, 0), Merge.forUndo(null, null))
         assertEquals(MergeResult(emptyList(), false, 0), Merge.forRescue(null, null, true))
+    }
+
+    @Test
+    fun differentTvIdComputerRecordsDiscarded() {
+        val tv = file(gen1, a)
+        val other = file(gen1, b, c, tvId = otherId)
+        assertEquals(MergeResult(listOf(a), false, 2), Merge.forUndo(tv, other))
+        assertEquals(MergeResult(listOf(a), false, 2), Merge.forRescue(tv, other, serialMatches = true))
     }
 }

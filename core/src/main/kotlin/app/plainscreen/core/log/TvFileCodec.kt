@@ -24,8 +24,6 @@ object TvFileCodec {
         explicitNulls = true
     }
 
-    private val UUID_RE = Regex("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
-
     /**
      * Encodes [f] for writing to the TV. Runs the same validation as [decode] first, so nothing is ever written
      * that a later read would reject. Throws IllegalArgumentException on an invalid file.
@@ -61,8 +59,8 @@ object TvFileCodec {
     }
 
     private fun validate(f: TvFile): String? {
-        if (!UUID_RE.matches(f.tvId)) return "bad tvId"
-        if (!UUID_RE.matches(f.generation)) return "bad generation"
+        if (!Names.UUID.matches(f.tvId)) return "bad tvId"
+        if (!Names.UUID.matches(f.generation)) return "bad generation"
         for (r in f.records) {
             if (r.user < 0) return "negative user"
             val bad = when (r) {

@@ -8,7 +8,8 @@ data class MergeResult(
 
 /**
  * Merges the TV's log copy with the computer's. A computer copy from a different generation is stale
- * (the log was reset since) and is never merged in, so undone records cannot be resurrected.
+ * (the log was reset since) and is never merged in, so undone records cannot be resurrected. A computer copy
+ * for a different tvId (another TV) is discarded the same way.
  */
 object Merge {
     fun forUndo(tv: TvFile?, computer: TvFile?): MergeResult = merge(tv, computer) { true }
@@ -20,7 +21,8 @@ object Merge {
         tv == null && computer == null -> MergeResult(emptyList(), false, 0)
         computer == null -> MergeResult(tv!!.records, false, 0)
         tv == null -> MergeResult(computer.records, computerOnlyConfirm(), 0)
-        tv.generation != computer.generation -> MergeResult(tv.records, false, computer.records.size)
+        tv.tvId != computer.tvId || tv.generation != computer.generation ->
+            MergeResult(tv.records, false, computer.records.size)
         else -> MergeResult((tv.records + computer.records).distinct(), false, 0)
     }
 }

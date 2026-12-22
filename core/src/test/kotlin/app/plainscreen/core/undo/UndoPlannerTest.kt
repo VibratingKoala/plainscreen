@@ -6,6 +6,9 @@ import app.plainscreen.core.log.HomeSet
 import app.plainscreen.core.log.LauncherInstalled
 import app.plainscreen.core.log.LauncherOff
 import app.plainscreen.core.log.PackageOff
+import app.plainscreen.core.log.TvFile
+import app.plainscreen.core.log.TvFileCodec
+import app.plainscreen.core.device.DeviceType
 import app.plainscreen.core.parse.ParseResult
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -127,5 +130,23 @@ class UndoPlannerTest {
         assertFailsWith<IllegalArgumentException> { UndoPlanner.rescueBatch(r, "bad'id", gen, "S") }
         assertFailsWith<IllegalArgumentException> { UndoPlanner.rescueBatch(r, tvId, gen.uppercase(), "S") }
         assertTrue(UndoPlanner.rescueBatch(r, tvId, gen, null).text.contains("else exit 3; fi; pm enable"))
+    }
+
+    @Test
+    fun rescueGuardNeedlesMatchEncodedLogFile() {
+        // Couples the shell guard to the real log format: if encoding changes, Rescue must not silently exit 3.
+        val records = listOf(
+            AccessibilityPrior(0, "com.a.b/.X", "1"), PackageOff(0, "com.a.one"), LauncherOff(0, launcherx),
+            HomeSet(0, "com.old.x/.Home", "com.old.x"), AccessibilityAdded(0, "app.plainscreen/app.plainscreen.Svc"),
+            LauncherInstalled(0, "app.plainscreen.launcher", 5),
+        )
+        for (takeover in listOf(false, true)) for (type in DeviceType.entries) {
+            val encoded = TvFileCodec.encode(TvFile(1, tvId, type, gen, takeover, records))
+            val text = UndoPlanner.rescueBatch(records, tvId, gen, "SER123").text
+            val needles = Regex("grep -q '([^']*)'").findAll(text).map { it.groupValues[1] }.toList()
+            assertEquals(2, needles.size)
+            for (n in needles) assertTrue(n in encoded, "needle $n not in $encoded")
+            assertFalse(text.contains("grep -q '\"tvId\":\"$gen\"'"))
+        }
     }
 }

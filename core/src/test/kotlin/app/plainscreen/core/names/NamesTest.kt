@@ -86,4 +86,13 @@ class NamesTest {
         assertFailsWith<IllegalArgumentException> { Names.quote("") }
         assertFailsWith<IllegalArgumentException> { Names.quote("a.b'; rm -rf /") }
     }
+
+    @Test
+    fun sharedUuidIsLowercaseFullMatch() {
+        assertTrue(Names.UUID.matches("123e4567-e89b-12d3-a456-426614174000"))
+        for (bad in listOf("123E4567-E89B-12D3-A456-426614174000", "1-1-1-1-1", "123e4567-e89b-12d3-a456-426614174000\n",
+            " 123e4567-e89b-12d3-a456-426614174000", "123e4567-e89b-12d3-a456-4266141740001", "")) {
+            assertFalse(Names.UUID.matches(bad), bad)
+        }
+    }
 }

@@ -6,6 +6,7 @@ import app.plainscreen.core.log.HomeSet
 import app.plainscreen.core.log.LauncherInstalled
 import app.plainscreen.core.log.LauncherOff
 import app.plainscreen.core.log.PackageOff
+import app.plainscreen.core.parse.ParseResult
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -32,7 +33,7 @@ class UndoPlannerTest {
     )
     private val allInstalled = LiveState(
         setOf("com.a.one", "com.a.two", "com.l.one", launcherx, "app.plainscreen.launcher"),
-        null,
+        ParseResult.Ok(null),
     )
 
     @Test
@@ -55,14 +56,22 @@ class UndoPlannerTest {
 
     @Test
     fun priorSkippedWhenListPresent() {
-        val plan = UndoPlanner.plan(all, allInstalled.copy(a11yList = "x/y.Z"))
+        val plan = UndoPlanner.plan(all, allInstalled.copy(a11yList = ParseResult.Ok("x/y.Z")))
         assertTrue(plan.none { it is UndoStep.RestoreA11yPrior })
-        assertTrue(UndoPlanner.plan(all, allInstalled.copy(a11yList = "  ")).first() is UndoStep.RestoreA11yPrior)
+        assertTrue(UndoPlanner.plan(all, allInstalled.copy(a11yList = ParseResult.Ok("  "))).first() is UndoStep.RestoreA11yPrior)
+        assertTrue(UndoPlanner.plan(all, allInstalled.copy(a11yList = ParseResult.Ok(null))).first() is UndoStep.RestoreA11yPrior)
+    }
+
+    @Test
+    fun priorNotRestoredWhenListUnreadable() {
+        val plan = UndoPlanner.plan(all, allInstalled.copy(a11yList = ParseResult.Partial("empty setting read")))
+        assertTrue(plan.none { it is UndoStep.RestoreA11yPrior })
+        assertTrue(plan.isNotEmpty())
     }
 
     @Test
     fun notInstalledSkipped() {
-        val plan = UndoPlanner.plan(all, LiveState(setOf("com.a.one", "com.l.one"), "x"))
+        val plan = UndoPlanner.plan(all, LiveState(setOf("com.a.one", "com.l.one"), ParseResult.Ok("x")))
         assertEquals(
             listOf(UndoStep.Enable(0, "com.a.one", false), UndoStep.Enable(0, "com.l.one", true)),
             plan.filterIsInstance<UndoStep.Enable>(),
@@ -72,7 +81,7 @@ class UndoPlannerTest {
 
     @Test
     fun launcherxGetsListenerRestore() {
-        val plan = UndoPlanner.plan(listOf(LauncherOff(0, launcherx)), LiveState(setOf(launcherx), "x"))
+        val plan = UndoPlanner.plan(listOf(LauncherOff(0, launcherx)), LiveState(setOf(launcherx), ParseResult.Ok("x")))
         assertEquals(listOf(UndoStep.Enable(0, launcherx, true), UndoStep.AllowLauncherxListener(0)), plan)
     }
 
@@ -85,7 +94,7 @@ class UndoPlannerTest {
 
     @Test
     fun alreadyOffPackagesNeverAppear() {
-        val plan = UndoPlanner.plan(listOf(HomeSet(0, null, null)), LiveState(setOf("com.already.off"), "x"))
+        val plan = UndoPlanner.plan(listOf(HomeSet(0, null, null)), LiveState(setOf("com.already.off"), ParseResult.Ok("x")))
         assertEquals(listOf<UndoStep>(UndoStep.RestoreHome(0, null, null)), plan)
     }
 

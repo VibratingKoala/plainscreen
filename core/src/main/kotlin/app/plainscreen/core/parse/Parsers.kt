@@ -52,8 +52,18 @@ object Parsers {
         return WifiState.Readable(savers)
     }
 
-    fun settingValue(out: String): String? =
-        norm(out).trim().takeIf { it.isNotEmpty() && it != "null" }
+    /**
+     * A `settings get` read. The literal `null` means the setting is unset ([ParseResult.Ok] of null); empty or
+     * blank output means the read failed ([ParseResult.Partial]) and must never be taken as "unset".
+     */
+    fun settingValue(out: String): ParseResult<String?> {
+        val t = norm(out).trim()
+        return when {
+            t.isEmpty() -> ParseResult.Partial("empty setting read")
+            t == "null" -> ParseResult.Ok(null)
+            else -> ParseResult.Ok(t)
+        }
+    }
 
     fun resolvedHome(out: String): String? =
         lines(out).map { it.trim() }.lastOrNull { it.isNotEmpty() }?.takeIf { Names.isComponent(it) }
@@ -93,6 +103,10 @@ object Parsers {
         return if (!hasInputMap && !hasPackageSet) ParseResult.Partial("no inputMap or packageSet") else ParseResult.Ok(out)
     }
 
+    /**
+     * Inputs are the [ParseResult.Ok] values of [settingValue] reads. A [ParseResult.Partial] read of either
+     * setting must block building a TvSnapshot (fail closed); it must never be passed here as null.
+     */
     fun imePackages(defaultIme: String?, enabledImes: String?): Set<String> {
         val all = (enabledImes?.let { norm(it).trim().split(':') } ?: emptyList()) + listOfNotNull(defaultIme?.let { norm(it).trim() })
         return all.mapNotNull { Names.packageOf(it.trim()) }.toSet()
@@ -101,6 +115,10 @@ object Parsers {
     fun a11yComponents(value: String?): List<String> =
         value?.let { norm(it).trim().split(':').map { s -> s.trim() }.filter { s -> s.isNotEmpty() } } ?: emptyList()
 
+    /**
+     * [value] is the [ParseResult.Ok] value of a [settingValue] read. A [ParseResult.Partial] read must block
+     * building a TvSnapshot (fail closed); it must never be passed here as null.
+     */
     fun a11yPackages(value: String?): Set<String> = a11yComponents(value).mapNotNull { Names.packageOf(it) }.toSet()
 
     private val LABEL = Regex("label=([^,\\]]+)")

@@ -91,9 +91,15 @@ class ParsersTest {
     }
 
     @Test fun nullSettingIsNull() {
-        assertNull(Parsers.settingValue("null\n"))
-        assertNull(Parsers.settingValue("  \n"))
-        assertEquals("abc", Parsers.settingValue("abc\n"))
+        assertEquals(ParseResult.Ok(null), Parsers.settingValue("null\n"))
+        assertEquals(ParseResult.Ok(null), Parsers.settingValue("null\r\n"))
+        assertEquals(ParseResult.Ok("abc"), Parsers.settingValue("abc\n"))
+    }
+
+    @Test fun blankSettingIsPartial() {
+        assertIs<ParseResult.Partial>(Parsers.settingValue(""))
+        assertIs<ParseResult.Partial>(Parsers.settingValue("  \n"))
+        assertIs<ParseResult.Partial>(Parsers.settingValue("\r\n"))
     }
 
     @Test fun resolvedHomeTakesLastLine() {

@@ -8,12 +8,16 @@ import app.plainscreen.core.log.LauncherOff
 import app.plainscreen.core.log.PackageOff
 import app.plainscreen.core.log.Record
 import app.plainscreen.core.names.Names
+import app.plainscreen.core.parse.ParseResult
 import app.plainscreen.core.shell.Cmd
 import app.plainscreen.core.shell.Cmds
 import app.plainscreen.core.shell.UserId
 
-/** a11yList is the parsed value of the live enabled_accessibility_services setting (null = unset). */
-data class LiveState(val installed: Set<String>, val a11yList: String?)
+/**
+ * [a11yList] is the [app.plainscreen.core.parse.Parsers.settingValue] read of the live
+ * enabled_accessibility_services setting: Ok(null) = unset, Partial = the read failed (state unknown).
+ */
+data class LiveState(val installed: Set<String>, val a11yList: ParseResult<String?>)
 
 sealed interface UndoStep {
     data class RestoreA11yPrior(val user: Int, val list: String?, val enabled: String?) : UndoStep
@@ -32,7 +36,9 @@ object UndoPlanner {
     /** Order matters: launchers are re-enabled before our launcher is uninstalled. */
     fun plan(records: List<Record>, live: LiveState): List<UndoStep> {
         val steps = mutableListOf<UndoStep>()
-        if (live.a11yList.isNullOrBlank()) {
+        // Only a successful read showing the list cleared triggers the write-back; an unknown state never does.
+        val a11y = live.a11yList
+        if (a11y is ParseResult.Ok && a11y.value.isNullOrBlank()) {
             records.filterIsInstance<AccessibilityPrior>().firstOrNull()?.let {
                 steps += UndoStep.RestoreA11yPrior(it.user, it.list, it.enabled)
             }

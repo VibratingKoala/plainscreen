@@ -17,6 +17,12 @@ object Parsers {
 
     private val PKG_FLAGS = Regex("pkgFlags=\\[([^\\]]*)]")
 
+    /**
+     * Flags per package from `dumpsys package`. Only the first `pkgFlags=` line of each `Package [` record counts.
+     * A package listed in several records gets the union of all its records' flags (PERSISTENT wins if any record
+     * has it). An empty `pkgFlags=[ ]` contributes nothing, and a package with no non-empty flags gets no entry,
+     * so the classifier locks it as unreadable.
+     */
     fun packageFlags(dump: String): ParseResult<Map<String, Set<String>>> {
         val result = LinkedHashMap<String, Set<String>>()
         var current: String? = null
@@ -31,7 +37,8 @@ object Parsers {
             } else if (current != null && !seenFlags) {
                 val m = PKG_FLAGS.find(line) ?: continue
                 seenFlags = true
-                result.putIfAbsent(current, m.groupValues[1].trim().split(Regex("\\s+")).filter { it.isNotEmpty() }.toSet())
+                val flags = m.groupValues[1].trim().split(Regex("\\s+")).filter { it.isNotEmpty() }.toSet()
+                if (flags.isNotEmpty()) result[current] = result[current].orEmpty() + flags
             }
         }
         return if (sawPackage) ParseResult.Ok(result) else ParseResult.Partial("no Package [ line")

@@ -56,6 +56,44 @@ class ParsersTest {
         assertTrue("com.b" !in m)
     }
 
+    @Test fun conflictingDuplicateRecordsMergePersistent() {
+        val d = """
+            Package [com.a] (one):
+              pkgFlags=[ SYSTEM HAS_CODE ]
+            Package [com.b] (two):
+              pkgFlags=[ HAS_CODE ]
+            Package [com.a] (three):
+              pkgFlags=[ SYSTEM PERSISTENT ]
+        """.trimIndent()
+        val m = ok(Parsers.packageFlags(d))
+        assertEquals(setOf("SYSTEM", "HAS_CODE", "PERSISTENT"), m["com.a"])
+        assertEquals(setOf("HAS_CODE"), m["com.b"])
+    }
+
+    @Test fun emptyPkgFlagsTreatedAsMissing() {
+        val d = """
+            Package [com.empty] (one):
+              pkgFlags=[ ]
+            Package [com.half] (two):
+              pkgFlags=[]
+            Package [com.half] (three):
+              pkgFlags=[ SYSTEM ]
+            Package [com.full] (four):
+              pkgFlags=[ PERSISTENT ]
+            Package [com.full] (five):
+              pkgFlags=[ ]
+        """.trimIndent()
+        val m = ok(Parsers.packageFlags(d))
+        assertTrue("com.empty" !in m)
+        assertEquals(setOf("SYSTEM"), m["com.half"])
+        assertEquals(setOf("PERSISTENT"), m["com.full"])
+    }
+
+    @Test fun packageFlagsCrlfParsesSameAsLf() {
+        assertEquals(Parsers.packageFlags(flagsDump), Parsers.packageFlags(flagsDump.replace("\n", "\r\n")))
+        assertEquals(setOf("SYSTEM", "HAS_CODE", "PERSISTENT"), ok(Parsers.packageFlags(flagsDump.replace("\n", "\r\n")))["com.a"])
+    }
+
     @Test fun partialDumpWithoutMarkersIsPartial() {
         assertIs<ParseResult.Partial>(Parsers.packageFlags(""))
         assertIs<ParseResult.Partial>(Parsers.packageFlags("pkgFlags=[ SYSTEM ]\n"))

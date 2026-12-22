@@ -28,7 +28,11 @@ object RestartEvaluator {
             if (after.bootId == null || after.bootId == before.bootId) add(RestartFailure.NO_REBOOT)
             if (!after.bootCompleted) add(RestartFailure.NOT_BOOTED)
             if (afterStable.bootId != after.bootId) add(RestartFailure.UNSTABLE)
-            if (afterStable.homeResolved != (expectedHome ?: before.homeResolved)) add(RestartFailure.HOME_CHANGED)
+            // An unreadable Home (before or after) fails closed: it can never count as "unchanged".
+            val expected = expectedHome ?: before.homeResolved
+            if (expected == null || afterStable.homeResolved == null || afterStable.homeResolved != expected) {
+                add(RestartFailure.HOME_CHANGED)
+            }
             if (!afterStable.homeEnabled) add(RestartFailure.HOME_DISABLED)
             if (afterStable.foregroundAfterHome !in acceptedForeground) add(RestartFailure.HOME_BROKEN)
         }

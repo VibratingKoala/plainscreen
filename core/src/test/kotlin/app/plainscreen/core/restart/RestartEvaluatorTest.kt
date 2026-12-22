@@ -12,11 +12,12 @@ class RestartEvaluatorTest {
     private val accepted = setOf("com.example.launcher")
 
     private fun eval(
+        b: Obs = before,
         a: Obs = after,
         s: Obs = stable,
         expectedHome: String? = null,
         acc: Set<String> = accepted,
-    ) = RestartEvaluator.evaluate(before, a, s, expectedHome, acc)
+    ) = RestartEvaluator.evaluate(b, a, s, expectedHome, acc)
 
     @Test
     fun allGoodPasses() {
@@ -62,6 +63,22 @@ class RestartEvaluatorTest {
         val s = stable.copy(homeResolved = ours, foregroundAfterHome = "app.plainscreen")
         assertTrue(eval(s = s, expectedHome = ours, acc = setOf("app.plainscreen")).pass)
         assertEquals(listOf(RestartFailure.HOME_CHANGED), eval(s = s, acc = setOf("app.plainscreen")).failures)
+    }
+
+    @Test
+    fun unreadableHomeAfterFails() {
+        assertEquals(listOf(RestartFailure.HOME_CHANGED), eval(s = stable.copy(homeResolved = null)).failures)
+        val nulls = eval(b = before.copy(homeResolved = null), s = stable.copy(homeResolved = null))
+        assertEquals(listOf(RestartFailure.HOME_CHANGED), nulls.failures)
+        assertEquals(false, nulls.pass)
+    }
+
+    @Test
+    fun unreadableHomeBeforeFails() {
+        val v = eval(b = before.copy(homeResolved = null), s = stable.copy(homeResolved = null), expectedHome = null)
+        assertEquals(listOf(RestartFailure.HOME_CHANGED), v.failures)
+        assertEquals(listOf(RestartFailure.HOME_CHANGED), eval(b = before.copy(homeResolved = null)).failures)
+        assertTrue(eval(b = before.copy(homeResolved = null), expectedHome = home).pass)
     }
 
     @Test

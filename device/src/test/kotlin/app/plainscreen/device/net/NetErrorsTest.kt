@@ -8,6 +8,7 @@ import java.net.ConnectException
 import java.net.Inet4Address
 import java.net.InetAddress
 import java.net.NoRouteToHostException
+import java.net.SocketTimeoutException
 import java.net.SocketException
 import java.nio.channels.AsynchronousCloseException
 import java.nio.channels.ClosedChannelException
@@ -87,4 +88,40 @@ class NetErrorsTest {
         assertEquals(10, NetErrors.parseMajor("10.0"))
         assertNull(NetErrors.parseMajor("abc"))
     }
+
+    @Test fun causeCycleTerminatesAsOther() {
+        val a = RuntimeException("a"); val b = RuntimeException("b")
+        a.initCause(b); b.initCause(a)
+        assertEquals(FailReason.OTHER, c(a))
+    }
+
+    @Test fun outermostWinsOverCause() {
+        assertEquals(FailReason.DISCONNECTED, c(IOException("closed", NoRouteToHostException())))
+        assertEquals(FailReason.TIMEOUT, c(SocketTimeoutException().apply { initCause(NoRouteToHostException()) }))
+        // AdbPairAuthException is final with no message constructor; its outer position still beats a "closed" cause.
+        assertEquals(FailReason.AUTH_REJECTED, c(AdbPairAuthException().apply { initCause(IOException("closed")) }))
+    }
+
+    @Test fun connectExceptionNoRouteMessageIsNoRouteRule() {
+        assertEquals(FailReason.NO_ROUTE, c(ConnectException("No route to host"), os = HostOs("Linux", 6)))
+        assertEquals(FailReason.LOCAL_NETWORK_BLOCKED, c(ConnectException("No route to host")))
+    }
+
+    @Test fun plainIoExceptionNoRouteMessage() =
+        assertEquals(FailReason.NO_ROUTE, c(IOException("No route to host"), os = HostOs("Linux", 6)))
+
+    @Test fun socketTimeoutIsTimeout() = assertEquals(FailReason.TIMEOUT, c(SocketTimeoutException()))
+
+    @Test fun macVersionAndNameBoundaries() {
+        assertEquals(FailReason.LOCAL_NETWORK_BLOCKED, c(NoRouteToHostException(), os = HostOs("Mac OS X", 15)))
+        assertEquals(FailReason.LOCAL_NETWORK_BLOCKED, c(NoRouteToHostException(), os = HostOs("mac os x", 26)))
+    }
+
+    @Test fun inSubnetPrefixZeroAndNeighbour() {
+        assertTrue(NetErrors.inSubnet(ip("8.8.8.8"), LocalSubnet(ip("192.168.0.1"), 0)))
+        assertFalse(NetErrors.inSubnet(ip("192.167.255.255"), LocalSubnet(ip("192.168.0.0"), 24)))
+    }
+
+    @Test fun refusedIsCaseInsensitive() =
+        assertEquals(FailReason.REFUSED, c(ConnectException("Connection REFUSED")))
 }

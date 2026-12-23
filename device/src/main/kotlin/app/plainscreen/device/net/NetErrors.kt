@@ -72,7 +72,7 @@ object NetErrors {
         Regex("^\\s*(\\d+)").find(version)?.groupValues?.get(1)?.toIntOrNull()
 
     fun localSubnets(): List<LocalSubnet> = try {
-        NetworkInterface.getNetworkInterfaces().toList()
+        NetworkInterface.getNetworkInterfaces()?.toList().orEmpty()
             .filter { runCatching { it.isUp && !it.isLoopback }.getOrDefault(false) }
             .flatMap { it.interfaceAddresses }
             .mapNotNull { ia ->

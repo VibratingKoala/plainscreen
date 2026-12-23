@@ -33,8 +33,17 @@ sealed interface SettingValue {
     data class Components(val list: List<String>) : SettingValue
 }
 
+/** Where Plainscreen's state file lives on the TV. */
+object TvLog {
+    const val PATH = "/data/local/tmp/plainscreen.json"
+}
+
 /** The only place shell commands are built. Only validated tokens and [UserId] values are interpolated. */
 object Cmds {
+    fun readTvLog(): Cmd = Cmd("cat ${TvLog.PATH}")
+
+    fun probe(): Cmd = Cmd("echo plainscreen-ok")
+
     private const val PM_LIST = "pm list packages"
     private const val QUERY = "cmd package query-activities --brief --user"
     private const val RESOLVE = "cmd package resolve-activity --brief --user"

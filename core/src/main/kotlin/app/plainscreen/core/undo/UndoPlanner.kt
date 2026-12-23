@@ -11,6 +11,7 @@ import app.plainscreen.core.names.Names
 import app.plainscreen.core.parse.ParseResult
 import app.plainscreen.core.shell.Cmd
 import app.plainscreen.core.shell.Cmds
+import app.plainscreen.core.shell.TvLog
 import app.plainscreen.core.shell.UserId
 
 /**
@@ -75,7 +76,7 @@ object UndoPlanner {
         require(Names.UUID.matches(generation)) { "invalid generation" }
         require(serial == null || SERIAL.matches(serial)) { "invalid serial" }
         val other = if (serial == null) "exit 3" else "[ \"\$(getprop ro.serialno)\" = '$serial' ] || exit 3"
-        val guard = "f=/data/local/tmp/plainscreen.json; if [ -f \$f ]; then " +
+        val guard = "f=${TvLog.PATH}; if [ -f \$f ]; then " +
             "grep -q '\"tvId\":\"$tvId\"' \$f && grep -q '\"generation\":\"$generation\"' \$f || exit 3; " +
             "else $other; fi; "
         val cmds = mutableListOf<String>()

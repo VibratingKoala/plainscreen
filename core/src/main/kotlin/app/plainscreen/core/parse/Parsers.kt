@@ -110,23 +110,33 @@ object Parsers {
         return if (!hasInputMap && !hasPackageSet) ParseResult.Partial("no inputMap or packageSet") else ParseResult.Ok(out)
     }
 
-    /**
-     * Inputs are the [ParseResult.Ok] values of [settingValue] reads. A [ParseResult.Partial] read of either
-     * setting must block building a TvSnapshot (fail closed); it must never be passed here as null.
-     */
-    fun imePackages(defaultIme: String?, enabledImes: String?): Set<String> {
-        val all = (enabledImes?.let { norm(it).trim().split(':') } ?: emptyList()) + listOfNotNull(defaultIme?.let { norm(it).trim() })
-        return all.mapNotNull { Names.packageOf(it.trim()) }.toSet()
+    /** Fail closed: a Partial input, or any element that is not a package/component, makes the result Partial. */
+    private fun componentPackages(value: ParseResult<String?>): ParseResult<Set<String>> {
+        val text = when (value) {
+            is ParseResult.Partial -> return value
+            is ParseResult.Ok -> value.value
+        }
+        val out = mutableSetOf<String>()
+        for (e in a11yComponents(text)) {
+            val pkg = Names.packageOf(e)
+            if (pkg == null || '/' !in e) return ParseResult.Partial("unreadable setting")
+            out += pkg
+        }
+        return ParseResult.Ok(out)
+    }
+
+    fun imePackages(defaultIme: ParseResult<String?>, enabledImes: ParseResult<String?>): ParseResult<Set<String>> {
+        val d = componentPackages(defaultIme)
+        if (d is ParseResult.Partial) return d
+        val e = componentPackages(enabledImes)
+        if (e is ParseResult.Partial) return e
+        return ParseResult.Ok((d as ParseResult.Ok).value + (e as ParseResult.Ok).value)
     }
 
     fun a11yComponents(value: String?): List<String> =
         value?.let { norm(it).trim().split(':').map { s -> s.trim() }.filter { s -> s.isNotEmpty() } } ?: emptyList()
 
-    /**
-     * [value] is the [ParseResult.Ok] value of a [settingValue] read. A [ParseResult.Partial] read must block
-     * building a TvSnapshot (fail closed); it must never be passed here as null.
-     */
-    fun a11yPackages(value: String?): Set<String> = a11yComponents(value).mapNotNull { Names.packageOf(it) }.toSet()
+    fun a11yPackages(value: ParseResult<String?>): ParseResult<Set<String>> = componentPackages(value)
 
     private val LABEL = Regex("label=([^,\\]]+)")
 

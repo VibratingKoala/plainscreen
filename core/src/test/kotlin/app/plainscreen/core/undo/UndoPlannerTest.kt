@@ -10,6 +10,7 @@ import app.plainscreen.core.log.TvFile
 import app.plainscreen.core.log.TvFileCodec
 import app.plainscreen.core.device.DeviceType
 import app.plainscreen.core.parse.ParseResult
+import app.plainscreen.core.shell.TvLog
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -20,6 +21,8 @@ class UndoPlannerTest {
     private val tvId = "123e4567-e89b-12d3-a456-426614174000"
     private val gen = "223e4567-e89b-12d3-a456-426614174001"
     private val launcherx = "com.google.android.apps.tv.launcherx"
+    @Test fun rescueGuardUsesTvLogPath() = assertTrue(guard.contains("f=" + TvLog.PATH))
+
     private val guard = "f=/data/local/tmp/plainscreen.json; if [ -f \$f ]; then " +
         "grep -q '\"tvId\":\"$tvId\"' \$f && grep -q '\"generation\":\"$gen\"' \$f || exit 3; " +
         "else [ \"\$(getprop ro.serialno)\" = 'SER123' ] || exit 3; fi; "

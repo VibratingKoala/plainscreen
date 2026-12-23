@@ -9,6 +9,10 @@ class CmdsTest {
     private val u = UserId(10)
     private val home = "-a android.intent.action.MAIN -c android.intent.category.HOME"
 
+    @Test fun readTvLogText() = assertEquals("cat /data/local/tmp/plainscreen.json", Cmds.readTvLog().text)
+
+    @Test fun probeText() = assertEquals("echo plainscreen-ok", Cmds.probe().text)
+
     @Test fun listPackagesText() = assertEquals("pm list packages --user 10", Cmds.listPackages(u).text)
     @Test fun listDisabledText() = assertEquals("pm list packages -d --user 10", Cmds.listDisabled(u).text)
     @Test fun listUserInstalledText() = assertEquals("pm list packages -3 --user 10", Cmds.listUserInstalled(u).text)

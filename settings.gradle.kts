@@ -11,3 +11,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "plainscreen"
 include(":core")
+include(":device")

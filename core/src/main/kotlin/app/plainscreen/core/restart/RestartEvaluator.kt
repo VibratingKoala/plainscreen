@@ -1,5 +1,8 @@
 package app.plainscreen.core.restart
 
+import app.plainscreen.core.parse.PackageList
+import app.plainscreen.core.parse.ParseResult
+
 /** One observation of the TV's boot and Home state. */
 data class Obs(
     val bootId: String?,
@@ -46,14 +49,24 @@ object RestartEvaluator {
     /**
      * Check 6: reported only; an app that turned itself back on is never a restart failure.
      *
-     * [nowDisabled] is the disabled list; [nowEnabled] is the full package list (read with requireMarker=true)
-     * minus the disabled list. An app counts as "wouldn't stay off" only when positively seen enabled; one seen
-     * in neither set is [HoldResult.unknown]. Fail closed: if either read is Partial or not trustworthy, the
-     * caller must pass empty sets for both, so every logged app lands in unknown.
+     * An app is "wouldn't stay off" only with evidence: it is absent from the disabled list but present in the
+     * full package list. Fail closed (everything lands in [HoldResult.unknown]) when either read is Partial, or
+     * when apps were logged off but the disabled list came back empty (an unreliable read).
+     * Otherwise [HoldResult.holding] is loggedOff in the disabled list; an app in neither list is unknown.
      */
-    fun holds(loggedOff: Set<String>, nowDisabled: Set<String>, nowEnabled: Set<String>): HoldResult {
-        val holding = loggedOff intersect nowDisabled
-        val backOn = (loggedOff - nowDisabled) intersect nowEnabled
-        return HoldResult(holding, backOn, loggedOff - holding - backOn)
+    fun holds(
+        loggedOff: Set<String>,
+        fullList: ParseResult<PackageList>,
+        disabledList: ParseResult<PackageList>,
+    ): HoldResult {
+        val allUnknown = HoldResult(emptySet(), emptySet(), loggedOff)
+        if (fullList !is ParseResult.Ok || disabledList !is ParseResult.Ok) return allUnknown
+        val full = fullList.value.valid
+        val disabled = disabledList.value.valid
+        if (loggedOff.isNotEmpty() && disabled.isEmpty()) return allUnknown
+        val holding = loggedOff intersect disabled
+        val nowEnabled = full - disabled
+        val wouldntStayOff = (loggedOff - disabled) intersect nowEnabled
+        return HoldResult(holding, wouldntStayOff, loggedOff - holding - wouldntStayOff)
     }
 }

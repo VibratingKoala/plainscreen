@@ -1,5 +1,7 @@
 package app.plainscreen.core.restart
 
+import app.plainscreen.core.parse.PackageList
+import app.plainscreen.core.parse.ParseResult
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -124,22 +126,41 @@ class RestartEvaluatorTest {
         )
     }
 
+    private fun ok(vararg p: String) = ParseResult.Ok(PackageList(p.toSet(), emptySet()))
+    private val partial = ParseResult.Partial("x")
+
     @Test
     fun wouldntStayOffIsReportedNotFailed() {
-        val r = RestartEvaluator.holds(setOf("a", "b", "c"), setOf("a"), setOf("b", "c", "z"))
-        assertEquals(setOf("a"), r.holding)
-        assertEquals(setOf("b", "c"), r.wouldntStayOff)
-        assertEquals(emptySet(), r.unknown)
+        val r = RestartEvaluator.holds(setOf("a", "b", "c"), ok("a", "b", "c", "z"), ok("a"))
+        assertEquals(HoldResult(setOf("a"), setOf("b", "c"), emptySet()), r)
         assertTrue(eval().pass)
     }
 
     @Test
-    fun unreadableDisabledListIsUnknownNotBackOn() {
-        // Both reads failed/empty: nothing is known, so nothing may be reported as back on.
-        val none = RestartEvaluator.holds(setOf("a", "b"), emptySet(), emptySet())
-        assertEquals(HoldResult(emptySet(), emptySet(), setOf("a", "b")), none)
-        // Only some apps are seen enabled; the one seen in neither list stays unknown (record kept).
-        val some = RestartEvaluator.holds(setOf("a", "b", "c"), setOf("a"), setOf("b"))
-        assertEquals(HoldResult(setOf("a"), setOf("b"), setOf("c")), some)
+    fun partialFullListAllUnknown() {
+        assertEquals(HoldResult(emptySet(), emptySet(), setOf("a")), RestartEvaluator.holds(setOf("a"), partial, ok("a")))
+    }
+
+    @Test
+    fun partialDisabledListAllUnknown() {
+        assertEquals(HoldResult(emptySet(), emptySet(), setOf("a")), RestartEvaluator.holds(setOf("a"), ok("a"), partial))
+    }
+
+    @Test
+    fun emptyDisabledWithLoggedOffAllUnknown() {
+        val r = RestartEvaluator.holds(setOf("a", "b"), ok("a", "b", "c"), ok())
+        assertEquals(HoldResult(emptySet(), emptySet(), setOf("a", "b")), r)
+    }
+
+    @Test
+    fun appMissingFromBothListsIsUnknown() {
+        val r = RestartEvaluator.holds(setOf("a", "b"), ok("b", "c"), ok("b"))
+        assertEquals(HoldResult(setOf("b"), emptySet(), setOf("a")), r)
+    }
+
+    @Test
+    fun appSeenEnabledWouldntStayOff() {
+        val r = RestartEvaluator.holds(setOf("a", "b"), ok("a", "b", "c"), ok("b"))
+        assertEquals(HoldResult(setOf("b"), setOf("a"), emptySet()), r)
     }
 }

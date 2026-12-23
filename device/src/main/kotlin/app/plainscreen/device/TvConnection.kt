@@ -18,7 +18,8 @@ data class Endpoint(val host: String, val port: Int) {
     }
 
     fun address(): Inet4Address {
-        val bytes = ByteArray(4) { host.split('.')[it].toInt().toByte() }
+        val parts = host.split('.')
+        val bytes = ByteArray(4) { parts[it].toInt().toByte() }
         return InetAddress.getByAddress(bytes) as Inet4Address
     }
 }

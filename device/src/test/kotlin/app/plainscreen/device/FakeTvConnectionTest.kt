@@ -1,7 +1,6 @@
 package app.plainscreen.device
 
 import app.plainscreen.core.shell.Cmds
-import app.plainscreen.core.shell.TvLog
 import java.nio.file.Path
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -33,16 +32,34 @@ class FakeTvConnectionTest {
     @Test
     fun exactBeatsPrefix() {
         val f = FakeTvConnection()
-        f.onPrefix(probeText.take(3), ok("prefix"))
         f.on(probeText, ok("exact"))
+        f.onPrefix(probeText.take(3), ok("prefix"))
         assertEquals(ok("exact"), f.shell(probe))
+    }
+
+    @Test
+    fun sequenceBeatsPrefix() {
+        val f = FakeTvConnection()
+        f.onSequence(probeText, ok("seq"))
+        f.onPrefix(probeText.take(3), ok("prefix"))
+        assertEquals(ok("seq"), f.shell(probe))
+    }
+
+    @Test
+    fun lastOfOnAndOnSequenceWins() {
+        val f = FakeTvConnection()
+        f.on(probeText, ok("exact"))
+        f.onSequence(probeText, ok("seq"))
+        assertEquals(ok("seq"), f.shell(probe))
+        f.on(probeText, ok("exact2"))
+        assertEquals(ok("exact2"), f.shell(probe))
     }
 
     @Test
     fun longestPrefixWins() {
         val f = FakeTvConnection()
-        f.onPrefix(probeText.take(2), ok("short"))
         f.onPrefix(probeText.take(5), ok("long"))
+        f.onPrefix(probeText.take(2), ok("short"))
         assertEquals(ok("long"), f.shell(probe))
     }
 
@@ -60,6 +77,7 @@ class FakeTvConnectionTest {
         f.hangOn(probeText)
         assertEquals(CallResult.Failed(FailReason.TIMEOUT, ""), f.shell(probe))
         assertFalse(f.isOpen)
+        assertEquals(CallResult.Failed(FailReason.CLOSED, ""), f.shell(probe))
     }
 
     @Test
@@ -114,7 +132,9 @@ class FakeTvConnectionTest {
 
     @Test
     fun uninstallRejectsBadPackage() {
-        assertFailsWith<IllegalArgumentException> { FakeTvConnection().uninstall("rm -rf /") }
+        val f = FakeTvConnection()
+        assertFailsWith<IllegalArgumentException> { f.uninstall("rm -rf /") }
+        assertTrue(f.calls.isEmpty())
     }
 
     @Test
@@ -128,7 +148,6 @@ class FakeTvConnectionTest {
         val f = FakeTvConnection()
         f.writeTvLog("{\"v\":1}")
         assertEquals(CallResult.Ok(ShellOutput(0, "{\"v\":1}", "")), f.shell(Cmds.readTvLog()))
-        assertTrue(TvLog.PATH.isNotEmpty())
     }
 
     @Test

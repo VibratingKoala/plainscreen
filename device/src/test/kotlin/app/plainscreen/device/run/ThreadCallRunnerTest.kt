@@ -32,4 +32,11 @@ class ThreadCallRunnerTest {
         val o = ThreadCallRunner.run(1000) { Thread.currentThread().let { it.isDaemon to it.name } }
         assertEquals(RunOutcome.Done(true to "plainscreen-call"), o)
     }
+
+    @Test
+    fun runnerCapturesError() {
+        val o = ThreadCallRunner.run(1000) { throw AssertionError() }
+        assertIs<RunOutcome.Threw>(o)
+        assertIs<AssertionError>(o.e)
+    }
 }

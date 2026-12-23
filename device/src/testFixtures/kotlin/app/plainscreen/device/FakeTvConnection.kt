@@ -5,6 +5,9 @@ import app.plainscreen.core.shell.Cmd
 import app.plainscreen.core.shell.Cmds
 import java.nio.file.Path
 
+/**
+ * Scriptable in-memory [TvConnection]. Not thread-safe: meant for sequential use in tests.
+ */
 class FakeTvConnection(
     override val endpoint: Endpoint = Endpoint("192.168.0.117", 5555),
 ) : TvConnection {
@@ -24,10 +27,14 @@ class FakeTvConnection(
     val calls: List<String> get() = recorded.toList()
     override val isOpen: Boolean get() = !closed && !dropped
 
-    fun on(text: String, result: CallResult<ShellOutput>) { exact[text] = result }
+    fun on(text: String, result: CallResult<ShellOutput>) {
+        sequences.remove(text)
+        exact[text] = result
+    }
 
     fun onSequence(text: String, vararg results: CallResult<ShellOutput>) {
         require(results.isNotEmpty())
+        exact.remove(text)
         sequences[text] = results.toList() to intArrayOf(0)
     }
 

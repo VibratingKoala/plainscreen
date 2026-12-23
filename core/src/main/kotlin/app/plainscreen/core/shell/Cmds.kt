@@ -33,12 +33,12 @@ sealed interface SettingValue {
     data class Components(val list: List<String>) : SettingValue
 }
 
-/** The only place shell commands are built. Only validated tokens and [UserId] values are interpolated. */
 /** Where Plainscreen's state file lives on the TV. */
 object TvLog {
     const val PATH = "/data/local/tmp/plainscreen.json"
 }
 
+/** The only place shell commands are built. Only validated tokens and [UserId] values are interpolated. */
 object Cmds {
     fun readTvLog(): Cmd = Cmd("cat ${TvLog.PATH}")
 

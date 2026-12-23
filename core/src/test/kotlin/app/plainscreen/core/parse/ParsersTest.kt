@@ -187,14 +187,14 @@ class ParsersTest {
         assertIs<ParseResult.Partial>(Parsers.tvInputPackages("UserState (0):\n  clientStateMap: {}\n"))
     }
 
-    private fun ok(s: String?) = ParseResult.Ok(s)
-    private val none = ok(null)
+    private fun okS(s: String?) = ParseResult.Ok(s)
+    private val none = okS(null)
     private val bad = ParseResult.Partial("x")
 
     @Test fun imeSubtypeSuffixIgnored() {
         assertEquals(
             ParseResult.Ok(setOf("com.a.ime", "com.b.ime")),
-            Parsers.imePackages(none, ok("com.a.ime/.S;subtype1:com.b.ime/.T")),
+            Parsers.imePackages(none, okS("com.a.ime/.S;subtype1:com.b.ime/.T")),
         )
     }
 
@@ -203,13 +203,13 @@ class ParsersTest {
             "com.tcl.MultiScreenInteraction_TV/com.tcl.multiscreeninteractiontv.stringinput.SoftKeyboard"
         assertEquals(
             ParseResult.Ok(setOf("com.google.android.tv.remote.service", "com.tcl.MultiScreenInteraction_TV")),
-            Parsers.imePackages(none, ok(enabled)),
+            Parsers.imePackages(none, okS(enabled)),
         )
     }
 
     @Test fun imeIncludesDefault() {
-        assertEquals(ParseResult.Ok(setOf("com.d.ime")), Parsers.imePackages(ok("com.d.ime/.S"), none))
-        assertEquals(ParseResult.Ok(emptySet<String>()), Parsers.imePackages(none, ok("")))
+        assertEquals(ParseResult.Ok(setOf("com.d.ime")), Parsers.imePackages(okS("com.d.ime/.S"), none))
+        assertEquals(ParseResult.Ok(emptySet<String>()), Parsers.imePackages(none, okS("")))
     }
 
     @Test fun imePartialPropagates() {
@@ -218,24 +218,32 @@ class ParsersTest {
     }
 
     @Test fun imeErrorTextIsPartial() {
-        assertIs<ParseResult.Partial>(Parsers.imePackages(none, ok("Error: unknown setting")))
+        assertIs<ParseResult.Partial>(Parsers.imePackages(none, okS("Error: unknown setting")))
     }
 
     @Test fun imeSecurityExceptionIsPartial() {
-        assertIs<ParseResult.Partial>(Parsers.imePackages(ok("java.lang.SecurityException: Permission denial"), none))
+        assertIs<ParseResult.Partial>(Parsers.imePackages(okS("java.lang.SecurityException: Permission denial"), none))
     }
 
     @Test fun a11yDollarComponentPackageLocked() {
-        assertEquals(ParseResult.Ok(setOf("a.x", "b.y")), Parsers.a11yPackages(ok("a.x/.X:b.y/.C\$D")))
+        assertEquals(ParseResult.Ok(setOf("a.x", "b.y")), Parsers.a11yPackages(okS("a.x/.X:b.y/.C\$D")))
+    }
+
+    @Test fun componentWithoutSlashOrMixedGarbageIsPartial() {
+        for (v in listOf("com.foo", "a.x/.X:garbage")) {
+            assertIs<ParseResult.Partial>(Parsers.imePackages(okS(v), none))
+            assertIs<ParseResult.Partial>(Parsers.imePackages(none, okS(v)))
+            assertIs<ParseResult.Partial>(Parsers.a11yPackages(okS(v)))
+        }
     }
 
     @Test fun a11yNullAndEmptyAreEmpty() {
         assertEquals(ParseResult.Ok(emptySet<String>()), Parsers.a11yPackages(none))
-        assertEquals(ParseResult.Ok(emptySet<String>()), Parsers.a11yPackages(ok("")))
+        assertEquals(ParseResult.Ok(emptySet<String>()), Parsers.a11yPackages(okS("")))
     }
 
     @Test fun a11yErrorTextIsPartial() {
-        assertIs<ParseResult.Partial>(Parsers.a11yPackages(ok("Error: unknown setting")))
+        assertIs<ParseResult.Partial>(Parsers.a11yPackages(okS("Error: unknown setting")))
         assertIs<ParseResult.Partial>(Parsers.a11yPackages(bad))
     }
 
